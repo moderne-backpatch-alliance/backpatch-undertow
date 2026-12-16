@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.1.8.Final-backpatch-00003
+release: 2.1.8.Final-backpatch-00004
 baseline: v2.1.8.Final+backpatch.baseline
 fixes:
   - cve: CVE-2021-3597
@@ -26,12 +26,20 @@ fixes:
     basis: backport
     artifacts:
       - io.undertow:undertow-core
-    note: New in this release; ported onto 2.1.8.Final; fixed at 2.1.8.Final-backpatch-00003 (backpatch-undertow@56dd925).
+    note: Carried from 2.1.8.Final-backpatch-00003; ported onto 2.1.8.Final; fixed at 2.1.8.Final-backpatch-00003 (backpatch-undertow@56dd925).
+  - cve: CVE-2022-2053
+    upstream_fix_url: https://github.com/undertow-io/undertow/commit/7d3a045da0fa4e4f3f6c4af145b87c7c15581748
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2022-2053
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-undertow/compare/808273a~1...d95ce24
+    basis: backport
+    artifacts:
+      - io.undertow:undertow-core
+    note: New in this release; ported onto 2.1.8.Final; fixed at 2.1.8.Final-backpatch-00004 (backpatch-undertow@808273a..d95ce24).
 tests:
-  commit: 56dd9257bec9b87bc4c89fe438556fd550c30742
+  commit: d95ce24100440fd254152697f76552ae02974b48
   command: mvn -B -T1 -pl core,servlet -am -Dossindex.skip=true -Dsurefire.jpda.args=-Dio.undertow.await_writable_timeout=3000 -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: undertow-core-2.1.8.Final-backpatch-00003-tests.zip
-  report_sha256: a712d8ce11ccb52ac6b0e77e1686ce9a4c768ae295daf901378c4b95e1213d0b
+  report: undertow-core-2.1.8.Final-backpatch-00004-tests.zip
+  report_sha256: 762d1d7218400d1cd01743a7efa5a1db051467602d3c08b62a198ae5baa718f4
   result: pass
-  note: 946 tests at the patch commit, 9 of them skipped by the suite, 0 failed, 0 errors. Known flake io.undertow.server.handlers.proxy.LoadBalancerConnectionPoolingTestCase#shouldReduceConnectionPool failed in the full run and passed when counter.py reran its class alone once, which counts as a pass (Peter's flaky rule, applied by the tool because this suite has no rerun of its own); the first run's report is in the archive as FLAKY-first-run-*.
+  note: 947 tests at the patch commit, 9 of them skipped by the suite, 0 failed, 0 errors.
