@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
+import io.undertow.UndertowOptions;
 import io.undertow.io.IoCallback;
 import io.undertow.io.Sender;
 import io.undertow.server.HttpHandler;
@@ -40,10 +41,12 @@ import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpHead;
 import org.apache.http.client.methods.HttpPost;
 import org.apache.http.entity.StringEntity;
+import org.junit.AfterClass;
 import org.junit.Assert;
 import org.junit.BeforeClass;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.xnio.OptionMap;
 
 /**
  * @author Stuart Douglas
@@ -52,11 +55,13 @@ import org.junit.runner.RunWith;
 public class SimpleBlockingServerTestCase {
 
     private static volatile String message;
+    private static OptionMap existingOptions;
 
     @BeforeClass
     public static void setup() {
         final BlockingHandler blockingHandler = new BlockingHandler();
         DefaultServer.setRootHandler(blockingHandler);
+
         blockingHandler.setRootHandler(new HttpHandler() {
             @Override
             public void handleRequest(final HttpServerExchange exchange) {
@@ -110,6 +115,17 @@ public class SimpleBlockingServerTestCase {
                 }
             }
         });
+    }
+
+    @BeforeClass
+    public static void setupServer() {
+        existingOptions = DefaultServer.getUndertowOptions();
+        DefaultServer.setUndertowOptions(OptionMap.builder().addAll(existingOptions).set(UndertowOptions.MAX_ENTITY_SIZE, -1L).set(UndertowOptions.MULTIPART_MAX_ENTITY_SIZE, -1L).getMap());
+    }
+
+    @AfterClass
+    public static void cleanup() {
+        DefaultServer.setUndertowOptions(existingOptions);
     }
 
     @Test
