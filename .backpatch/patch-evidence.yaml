@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.0.42.Final-backpatch-00005
+release: 2.0.42.Final-backpatch-00006
 baseline: v2.0.42.Final+backpatch.baseline
 fixes:
   - cve: CVE-2021-3859
@@ -43,12 +43,20 @@ fixes:
     artifacts:
       - io.undertow:undertow-core
       - io.undertow:undertow-servlet
-    note: New in this release; ported onto 2.0.42.Final; fixed at 2.0.42.Final-backpatch-00005 (backpatch-undertow@b08ebcb..ccb3919).
+    note: Carried from 2.0.42.Final-backpatch-00005; ported onto 2.0.42.Final; fixed at 2.0.42.Final-backpatch-00005 (backpatch-undertow@b08ebcb..ccb3919).
+  - cve: CVE-2023-4639
+    upstream_fix_url: https://github.com/undertow-io/undertow/commit/ea7ea2525d9acad0fcf8f3dfd4972f91394796ee
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-4639
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-undertow/commit/c4ced74
+    basis: backport
+    artifacts:
+      - io.undertow:undertow-core
+    note: New in this release; ported onto 2.0.42.Final; fixed at 2.0.42.Final-backpatch-00006 (backpatch-undertow@c4ced74).
 tests:
-  commit: ccb39198c87e144dab7e4d3cd2e7827f2aee3706
+  commit: c4ced747b980dd89c904513007af13961717db7e
   command: mvn -B -T1 -pl core,servlet -am -Dossindex.skip=true -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: undertow-core-2.0.42.Final-backpatch-00005-tests.zip
-  report_sha256: 5221b8999469a3f2b77dd8d9e617bd7d2164c65fed947499e1bafd431ff247ed
+  report: undertow-core-2.0.42.Final-backpatch-00006-tests.zip
+  report_sha256: 8d0ead10536445937b8e635305f567cc54f885f28e0e1e2bcb02f5bf4e77a3cb
   result: pass
-  note: 956 tests at the patch commit, 10 of them skipped by the suite, 0 failed, 0 errors. Known flake io.undertow.server.handlers.proxy.LoadBalancerConnectionPoolingTestCase#shouldReduceConnectionPool failed in the full run and passed when counter.py reran its class alone once, which counts as a pass (Peter's flaky rule, applied by the tool because this suite has no rerun of its own); the first run's report is in the archive as FLAKY-first-run-*.
+  note: 957 tests at the patch commit, 10 of them skipped by the suite, 0 failed, 0 errors.
