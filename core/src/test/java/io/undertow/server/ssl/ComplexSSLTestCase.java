@@ -25,6 +25,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.GeneralSecurityException;
 
+import io.undertow.UndertowOptions;
 import io.undertow.server.HttpHandler;
 import io.undertow.server.HttpServerExchange;
 import io.undertow.server.handlers.CanonicalPathHandler;
@@ -44,9 +45,12 @@ import org.apache.http.HttpResponse;
 import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPost;
 import org.apache.http.entity.StringEntity;
+import org.junit.AfterClass;
 import org.junit.Assert;
+import org.junit.BeforeClass;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.xnio.OptionMap;
 
 /**
  * @author Stuart Douglas
@@ -58,6 +62,7 @@ public class ComplexSSLTestCase {
     private static final String MESSAGE = "My HTTP Request!";
 
     private static volatile String message;
+    private static OptionMap existingOptions;
 
     @Test
     public void complexSSLTestCase() throws IOException, GeneralSecurityException, URISyntaxException, InterruptedException {
@@ -164,5 +169,16 @@ public class ComplexSSLTestCase {
             builder.append(MESSAGE);
         }
         message = builder.toString();
+    }
+
+    @BeforeClass
+    public static void setupServer() {
+        existingOptions = DefaultServer.getUndertowOptions();
+        DefaultServer.setUndertowOptions(OptionMap.builder().addAll(existingOptions).set(UndertowOptions.MAX_ENTITY_SIZE, -1L).getMap());
+    }
+
+    @AfterClass
+    public static void cleanup() {
+        DefaultServer.setUndertowOptions(existingOptions);
     }
 }
