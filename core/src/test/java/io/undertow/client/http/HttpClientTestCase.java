@@ -54,8 +54,11 @@ import org.xnio.ssl.XnioSsl;
 
 import javax.net.ssl.SSLContext;
 import java.io.IOException;
+import java.net.Inet6Address;
+import java.net.InetAddress;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.nio.channels.ClosedChannelException;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
@@ -77,6 +80,8 @@ public class HttpClientTestCase {
     private static final URI ADDRESS;
 
     private static final AttachmentKey<String> RESPONSE_BODY = AttachmentKey.create(String.class);
+
+    private IOException exception;
 
     static {
         final OptionMap.Builder builder = OptionMap.builder()
@@ -284,6 +289,41 @@ public class HttpClientTestCase {
         }
     }
 
+    @Test
+    public void testSslServerIdentity() throws Exception {
+        final UndertowClient client = createClient();
+        exception = null;
+
+        final List<ClientResponse> responses = new CopyOnWriteArrayList<>();
+        final CountDownLatch latch = new CountDownLatch(1);
+        DefaultServer.startSSLServer();
+        SSLContext context = DefaultServer.getClientSSLContext();
+        XnioSsl ssl = new UndertowXnioSsl(DefaultServer.getWorker().getXnio(), OptionMap.EMPTY, DefaultServer.SSL_BUFFER_POOL, context);
+
+        // change the URI to use the IP instead the "localhost" name set in the certificate
+        URI uri = new URI(DefaultServer.getDefaultServerSSLAddress());
+        InetAddress address = InetAddress.getByName(uri.getHost());
+        String hostname = address instanceof Inet6Address? "[" + address.getHostAddress() + "]" : address.getHostAddress();
+        uri = new URI(uri.getScheme(), uri.getUserInfo(), hostname, uri.getPort(), uri.getPath(), uri.getQuery(), uri.getFragment());
+
+        // this should fail as IP alternative name is not set in the certificate
+        final ClientConnection connection = client.connect(uri, worker, ssl, DefaultServer.getBufferPool(), OptionMap.EMPTY).get();
+        try {
+            connection.getIoThread().execute(() -> {
+                final ClientRequest request = new ClientRequest().setMethod(Methods.GET).setPath(MESSAGE);
+                request.getRequestHeaders().put(Headers.HOST, DefaultServer.getHostAddress());
+                connection.sendRequest(request, createClientCallback(responses, latch));
+            });
+
+            latch.await(10, TimeUnit.SECONDS);
+
+            Assert.assertEquals(0, responses.size());
+            Assert.assertTrue(exception instanceof ClosedChannelException);
+        } finally {
+            connection.getIoThread().execute(() -> IoUtils.safeClose(connection));
+            DefaultServer.stopSSLServer();
+        }
+    }
 
     @Test
     public void testConnectionClose() throws Exception {
@@ -326,6 +366,7 @@ public class HttpClientTestCase {
 
                             @Override
                             protected void error(IOException e) {
+                                exception = e;
                                 e.printStackTrace();
 
                                 latch.countDown();
@@ -335,6 +376,7 @@ public class HttpClientTestCase {
 
                     @Override
                     public void failed(IOException e) {
+                        exception = e;
                         e.printStackTrace();
 
                         latch.countDown();
@@ -347,6 +389,7 @@ public class HttpClientTestCase {
                         result.getRequestChannel().resumeWrites();
                     }
                 } catch (IOException e) {
+                    exception = e;
                     e.printStackTrace();
                     latch.countDown();
                 }
@@ -354,6 +397,7 @@ public class HttpClientTestCase {
 
             @Override
             public void failed(IOException e) {
+                exception = e;
                 e.printStackTrace();
                 latch.countDown();
             }
