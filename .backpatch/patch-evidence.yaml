@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.0.42.Final-backpatch-00010
+release: 2.0.42.Final-backpatch-00011
 baseline: v2.0.42.Final+backpatch.baseline
 fixes:
   - cve: CVE-2021-3859
@@ -84,7 +84,7 @@ fixes:
     basis: adapted
     artifacts:
       - io.undertow:undertow-core
-    note: New in this release; ported onto 2.0.42.Final; fixed at 2.0.42.Final-backpatch-00010 (backpatch-undertow@1854964..e914102).
+    note: Carried from 2.0.42.Final-backpatch-00010; ported onto 2.0.42.Final; fixed at 2.0.42.Final-backpatch-00010 (backpatch-undertow@1854964..e914102).
   - cve: CVE-2024-4027
     upstream_fix_url: https://github.com/undertow-io/undertow/commit/ca61570b2685ea8d547ada07943cd92374aaf21d
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-4027
@@ -92,12 +92,20 @@ fixes:
     basis: adapted
     artifacts:
       - io.undertow:undertow-core
-    note: New in this release; ported onto 2.0.42.Final; fixed at 2.0.42.Final-backpatch-00010 (backpatch-undertow@1854964..e914102).
+    note: Carried from 2.0.42.Final-backpatch-00010; ported onto 2.0.42.Final; fixed at 2.0.42.Final-backpatch-00010 (backpatch-undertow@1854964..e914102).
+  - cve: CVE-2024-5971
+    upstream_fix_url: https://github.com/undertow-io/undertow/commit/6742d833372cff6f84f307e864c15bb232d15f12
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-5971
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-undertow/compare/4a5db97~1...dce8948
+    basis: backport
+    artifacts:
+      - io.undertow:undertow-core
+    note: New in this release; ported onto 2.0.42.Final; fixed at 2.0.42.Final-backpatch-00011 (backpatch-undertow@4a5db97..dce8948).
 tests:
-  commit: e914102f6c6c7bd92a51bf08e7581cbe193fed6e
+  commit: dce8948679797f2e23ebb24ea5c4cde72c0df9b3
   command: mvn -B -T1 -pl core,servlet -am -Dossindex.skip=true -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: undertow-core-2.0.42.Final-backpatch-00010-tests.zip
-  report_sha256: c991a7f33547326bcb92832dbd05db22e936addc5df49c2911f12ecebba2bc88
+  report: undertow-core-2.0.42.Final-backpatch-00011-tests.zip
+  report_sha256: 646b7860ea05b84cd28d536fb88d7b79f27f34cc896a47dde786b6712c099807
   result: pass
-  note: 962 tests at the patch commit, 10 of them skipped by the suite, 0 failed, 0 errors.
+  note: 963 tests at the patch commit, 10 of them skipped by the suite, 0 failed, 0 errors.
