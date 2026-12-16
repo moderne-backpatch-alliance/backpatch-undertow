@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.1.8.Final-backpatch-00011
+release: 2.1.8.Final-backpatch-00012
 baseline: v2.1.8.Final+backpatch.baseline
 fixes:
   - cve: CVE-2021-3597
@@ -92,12 +92,20 @@ fixes:
     artifacts:
       - io.undertow:undertow-core
       - io.undertow:undertow-servlet
-    note: New in this release; ported onto 2.1.8.Final; fixed at 2.1.8.Final-backpatch-00011 (backpatch-undertow@eb03ebd..6e2f830).
+    note: Carried from 2.1.8.Final-backpatch-00011; ported onto 2.1.8.Final; fixed at 2.1.8.Final-backpatch-00011 (backpatch-undertow@eb03ebd..6e2f830).
+  - cve: CVE-2024-3884
+    upstream_fix_url: https://github.com/undertow-io/undertow/commit/ca61570b2685ea8d547ada07943cd92374aaf21d
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2024-3884
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-undertow/compare/67347fd~1...7b29c78
+    basis: adapted
+    artifacts:
+      - io.undertow:undertow-core
+    note: New in this release; ported onto 2.1.8.Final; fixed at 2.1.8.Final-backpatch-00012 (backpatch-undertow@67347fd..7b29c78).
 tests:
-  commit: 6e2f8308f3e4866358a9313c7240ad48e68a0881
+  commit: 7b29c78c26232fd3b7805533cab18890e20066ac
   command: mvn -B -T1 -pl core,servlet -am -Dossindex.skip=true -Dsurefire.jpda.args=-Dio.undertow.await_writable_timeout=3000 -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: undertow-core-2.1.8.Final-backpatch-00011-tests.zip
-  report_sha256: bde45f6932a950757bc5d901dadcdd4fd2f246ea2a4f80ca5b52be980c427836
+  report: undertow-core-2.1.8.Final-backpatch-00012-tests.zip
+  report_sha256: e8fcc1bff6a0ed7a2ff9afa193ae2c67ea03c2c66ab1500243833277208c887f
   result: pass
-  note: 959 tests at the patch commit, 9 of them skipped by the suite, 0 failed, 0 errors.
+  note: 961 tests at the patch commit, 9 of them skipped by the suite, 0 failed, 0 errors.
