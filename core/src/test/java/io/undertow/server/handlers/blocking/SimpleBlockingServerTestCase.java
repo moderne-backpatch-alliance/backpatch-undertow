@@ -115,6 +115,13 @@ public class SimpleBlockingServerTestCase {
         });
     }
 
+    // this line's DefaultServer does not hand server options to the open listener, so the limits are lifted on it here
+    @BeforeClass
+    public static void liftEntityLimits() {
+        DefaultServer.setUndertowOptions(OptionMap.builder().addAll(DefaultServer.getUndertowOptions())
+                .set(UndertowOptions.MAX_ENTITY_SIZE, -1L).set(UndertowOptions.MULTIPART_MAX_ENTITY_SIZE, -1L).getMap());
+    }
+
     @DefaultServer.BeforeServerStarts
     public static void setupServer() {
         DefaultServer.setServerOptions(OptionMap.create(UndertowOptions.MAX_ENTITY_SIZE, -1L, UndertowOptions.MULTIPART_MAX_ENTITY_SIZE, -1L));
