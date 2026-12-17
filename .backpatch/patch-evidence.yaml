@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.0.42.Final-backpatch-00015
+release: 2.0.42.Final-backpatch-00016
 baseline: v2.0.42.Final+backpatch.baseline
 fixes:
   - cve: CVE-2021-3859
@@ -132,12 +132,36 @@ fixes:
     basis: adapted
     artifacts:
       - io.undertow:undertow-core
-    note: New in this release; ported onto 2.0.42.Final; fixed at 2.0.42.Final-backpatch-00015 (backpatch-undertow@c384668..058c7ac).
+    note: Carried from 2.0.42.Final-backpatch-00015; ported onto 2.0.42.Final; fixed at 2.0.42.Final-backpatch-00015 (backpatch-undertow@c384668..058c7ac).
+  - cve: CVE-2026-28367
+    upstream_fix_url: https://github.com/undertow-io/undertow/commit/60575f08f07b1a1fdf89fefa36d12746183952b3
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-28367
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-undertow/compare/946e42f~1...4fa2fcf
+    basis: adapted
+    artifacts:
+      - io.undertow:undertow-core
+    note: New in this release; ported onto 2.0.42.Final; fixed at 2.0.42.Final-backpatch-00016 (backpatch-undertow@946e42f..4fa2fcf).
+  - cve: CVE-2026-28368
+    upstream_fix_url: https://github.com/undertow-io/undertow/commit/60575f08f07b1a1fdf89fefa36d12746183952b3
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-28368
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-undertow/compare/946e42f~1...4fa2fcf
+    basis: adapted
+    artifacts:
+      - io.undertow:undertow-core
+    note: New in this release; ported onto 2.0.42.Final; fixed at 2.0.42.Final-backpatch-00016 (backpatch-undertow@946e42f..4fa2fcf).
+  - cve: CVE-2026-28369
+    upstream_fix_url: https://github.com/undertow-io/undertow/commit/60575f08f07b1a1fdf89fefa36d12746183952b3
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-28369
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-undertow/compare/946e42f~1...4fa2fcf
+    basis: adapted
+    artifacts:
+      - io.undertow:undertow-core
+    note: New in this release; ported onto 2.0.42.Final; fixed at 2.0.42.Final-backpatch-00016 (backpatch-undertow@946e42f..4fa2fcf).
 tests:
-  commit: 058c7ac59ec74b2dfb8df856889752cb208095b2
+  commit: 4fa2fcf1fa1d1b727ae9210da07df712531e91f7
   command: mvn -B -T1 -pl core,servlet -am -Dossindex.skip=true -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: undertow-core-2.0.42.Final-backpatch-00015-tests.zip
-  report_sha256: fb56a1240e7a0774a3d493fe5a32b980bf895a746ebaa3c52dcb4a6da2558724
+  report: undertow-core-2.0.42.Final-backpatch-00016-tests.zip
+  report_sha256: e036fcd11b7dea721b20d2eeec8f8be010a713f7d220e037d3c9dcb82b9e20e8
   result: pass
-  note: 973 tests at the patch commit, 10 of them skipped by the suite, 0 failed, 0 errors. Known flake io.undertow.server.handlers.proxy.LoadBalancingProxyAJPTestCase#testLoadSharedWithServerShutdown, io.undertow.server.handlers.proxy.LoadBalancingProxyAJPTestCase#testMaxRetries failed in the full run and passed when counter.py reran its class alone once, which counts as a pass (Peter's flaky rule, applied by the tool because this suite has no rerun of its own); the first run's report is in the archive as FLAKY-first-run-*.
+  note: 981 tests at the patch commit, 10 of them skipped by the suite, 0 failed, 0 errors.
