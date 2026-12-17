@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.0.42.Final-backpatch-00014
+release: 2.0.42.Final-backpatch-00015
 baseline: v2.0.42.Final+backpatch.baseline
 fixes:
   - cve: CVE-2021-3859
@@ -124,12 +124,20 @@ fixes:
     basis: backport
     artifacts:
       - io.undertow:undertow-core
-    note: New in this release; ported onto 2.0.42.Final; fixed at 2.0.42.Final-backpatch-00014 (backpatch-undertow@bdf761a..26ac400).
+    note: Carried from 2.0.42.Final-backpatch-00014; ported onto 2.0.42.Final; fixed at 2.0.42.Final-backpatch-00014 (backpatch-undertow@bdf761a..26ac400).
+  - cve: CVE-2025-9784
+    upstream_fix_url: https://github.com/undertow-io/undertow/commit/4d7e8e2e5d52352a5c2b096da49984b008c9965f
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-9784
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-undertow/compare/c384668~1...058c7ac
+    basis: adapted
+    artifacts:
+      - io.undertow:undertow-core
+    note: New in this release; ported onto 2.0.42.Final; fixed at 2.0.42.Final-backpatch-00015 (backpatch-undertow@c384668..058c7ac).
 tests:
-  commit: 26ac4006a4604614c9c310557639d0babfc46ded
+  commit: 058c7ac59ec74b2dfb8df856889752cb208095b2
   command: mvn -B -T1 -pl core,servlet -am -Dossindex.skip=true -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: undertow-core-2.0.42.Final-backpatch-00014-tests.zip
-  report_sha256: a3ae8b4991b12a209c16e8a3886d5266fe9019484b917cd8bdd207aa3fb248b2
+  report: undertow-core-2.0.42.Final-backpatch-00015-tests.zip
+  report_sha256: fb56a1240e7a0774a3d493fe5a32b980bf895a746ebaa3c52dcb4a6da2558724
   result: pass
-  note: 971 tests at the patch commit, 10 of them skipped by the suite, 0 failed, 0 errors.
+  note: 973 tests at the patch commit, 10 of them skipped by the suite, 0 failed, 0 errors. Known flake io.undertow.server.handlers.proxy.LoadBalancingProxyAJPTestCase#testLoadSharedWithServerShutdown, io.undertow.server.handlers.proxy.LoadBalancingProxyAJPTestCase#testMaxRetries failed in the full run and passed when counter.py reran its class alone once, which counts as a pass (Peter's flaky rule, applied by the tool because this suite has no rerun of its own); the first run's report is in the archive as FLAKY-first-run-*.
