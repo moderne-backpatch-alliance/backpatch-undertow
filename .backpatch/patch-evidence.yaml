@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.1.8.Final-backpatch-00017
+release: 2.1.8.Final-backpatch-00018
 baseline: v2.1.8.Final+backpatch.baseline
 fixes:
   - cve: CVE-2021-3597
@@ -140,12 +140,36 @@ fixes:
     basis: adapted
     artifacts:
       - io.undertow:undertow-core
-    note: New in this release; ported onto 2.1.8.Final; fixed at 2.1.8.Final-backpatch-00017 (backpatch-undertow@bc97173..d115f93).
+    note: Carried from 2.1.8.Final-backpatch-00017; ported onto 2.1.8.Final; fixed at 2.1.8.Final-backpatch-00017 (backpatch-undertow@bc97173..d115f93).
+  - cve: CVE-2026-28367
+    upstream_fix_url: https://github.com/undertow-io/undertow/commit/60575f08f07b1a1fdf89fefa36d12746183952b3
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-28367
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-undertow/compare/570280c~1...39c04af
+    basis: adapted
+    artifacts:
+      - io.undertow:undertow-core
+    note: New in this release; ported onto 2.1.8.Final; fixed at 2.1.8.Final-backpatch-00018 (backpatch-undertow@570280c..39c04af).
+  - cve: CVE-2026-28368
+    upstream_fix_url: https://github.com/undertow-io/undertow/commit/60575f08f07b1a1fdf89fefa36d12746183952b3
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-28368
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-undertow/compare/570280c~1...39c04af
+    basis: adapted
+    artifacts:
+      - io.undertow:undertow-core
+    note: New in this release; ported onto 2.1.8.Final; fixed at 2.1.8.Final-backpatch-00018 (backpatch-undertow@570280c..39c04af).
+  - cve: CVE-2026-28369
+    upstream_fix_url: https://github.com/undertow-io/undertow/commit/60575f08f07b1a1fdf89fefa36d12746183952b3
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-28369
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-undertow/compare/570280c~1...39c04af
+    basis: adapted
+    artifacts:
+      - io.undertow:undertow-core
+    note: New in this release; ported onto 2.1.8.Final; fixed at 2.1.8.Final-backpatch-00018 (backpatch-undertow@570280c..39c04af).
 tests:
-  commit: d115f93e4effabc36bc5bf204062123b2af62ea3
+  commit: 39c04afc41e5536f3ee650a085c3ed5561dae5ba
   command: mvn -B -T1 -pl core,servlet -am -Dossindex.skip=true -Dsurefire.jpda.args=-Dio.undertow.await_writable_timeout=3000 -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: undertow-core-2.1.8.Final-backpatch-00017-tests.zip
-  report_sha256: 0f835f4abb16e020a072efc17f215b794907e04c2e61f45936034100df589d37
+  report: undertow-core-2.1.8.Final-backpatch-00018-tests.zip
+  report_sha256: 24d6f672e8c53b4a0fb870c7d5add82e4d8713d3aacbd1e0d3b015f69555021c
   result: pass
-  note: 972 tests at the patch commit, 9 of them skipped by the suite, 0 failed, 0 errors.
+  note: 980 tests at the patch commit, 9 of them skipped by the suite, 0 failed, 0 errors.
