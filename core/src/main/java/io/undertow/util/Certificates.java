@@ -34,9 +34,9 @@ public class Certificates {
     public static String toPem(final X509Certificate certificate) throws CertificateEncodingException {
         final StringBuilder builder = new StringBuilder();
         builder.append(BEGIN_CERT);
-        builder.append('\n');
+        builder.append("\r\n");
         builder.append(FlexBase64.encodeString(certificate.getEncoded(), true));
-        builder.append('\n');
+        builder.append("\r\n");
         builder.append(END_CERT);
         return builder.toString();
     }

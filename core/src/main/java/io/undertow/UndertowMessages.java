@@ -613,4 +613,7 @@ public interface UndertowMessages {
 
     @Message(id = 204, value = "Out of flow control window: no WINDOW_UPDATE received from peer within %s miliseconds")
     IOException noWindowUpdate(long timeoutMiliseconds);
+
+    @Message(id = 219, value = "Too many path parameters, cannot have more than %s path parameters")
+    BadRequestException tooManyPathParameters(int noParams);
 }
